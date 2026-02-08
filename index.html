@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>וולנטיין די 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #fbc2eb, #a6c1ee);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.container {
+  width: 500px; 
+  max-width: 90%;
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  position: relative;
+  height: 150px;
+  margin-top: 20px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 35px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.yes {
+  background: #ff2d55;
+  color: white;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  z-index: 10;
+}
+
+.no {
+  background: #e5e5ea;
+  color: #555;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+}
+
+.notice {
+  position: absolute;
+  top: 65px;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+  color: #ff2d55;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.notice.show {
+  opacity: 1;
+}
+
+.img-container {
+  width: 100%;
+  max-height: 250px;
+  overflow: hidden;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 24px;
+  pointer-events: none;
+  animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity:1; }
+  100% { transform: translateY(-500px) scale(1.5); opacity:0; }
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="screen active" id="screen1">
+    <h1>בר 💘</h1>
+    <p>קטנה שלי, רוצה להיות הוולנטיין שלי? 😌</p>
+
+    <div class="buttons">
+      <div class="notice" id="notice">ניסיון יפה 😏</div>
+      <button class="no" id="noBtn">לא</button>
+      <button class="yes" onclick="goYes()">כן</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen2">
+    <h1>ידעתי 🥰</h1>
+    <p>בר, קטנה שלי — עכשיו זה רשמי 💕</p>
+
+    <div class="img-container">
+      <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80" alt="סושי">
+    </div>
+
+    <h2 style="margin-top:20px; color:#ff2d55; font-size:24px;">
+      דייט נקבע. אין חרטות! 🍣🥢😎
+    </h2>
+  </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const containerButtons = document.querySelector(".buttons");
+const notice = document.getElementById("notice");
+
+noBtn.addEventListener("mouseover", () => {
+  const maxX = containerButtons.clientWidth - noBtn.offsetWidth;
+  const maxY = containerButtons.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  notice.classList.add("show");
+  setTimeout(() => notice.classList.remove("show"), 800);
+});
+
+function goYes() {
+  document.getElementById("screen1").classList.remove("active");
+  const screen2 = document.getElementById("screen2");
+  screen2.classList.add("active");
+
+  for(let i=0; i<30; i++){
+    setTimeout(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random()*100 + "vw";
+      heart.style.bottom = "0";
+      heart.style.fontSize = Math.random()*20 + 20 + "px";
+      heart.innerText = ["❤️", "💖", "💕", "🌸"][Math.floor(Math.random() * 4)];
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }, i * 100);
+  }
+}
+</script>
+
+</body>
+</html>
